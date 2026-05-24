@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>交易平台 Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <style>
+    :root {
+      --bg: #1d1f23;
+      --panel: #25292e;
+      --text: #ecf2f8;
+      --sub: #8f98a3;
+      --green: #64ddb2;
+      --green-strong: #9df555;
+      --red: #ff545b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: min(390px, 100vw);
+      min-height: 100vh;
+      background: linear-gradient(180deg,#1f2126 0,#1c1e22 70%,#1b1d21 100%);
+      padding: 10px 12px 88px;
+      position: relative;
+    }
+    .title {text-align:center;color:var(--green-strong);font-weight:700;font-size:33px;margin-top:8px;}
+    .pair {display:flex;align-items:center;justify-content:space-between;margin-top:2px;font-size:33px;}
+    .pair .left{display:flex;align-items:center;gap:10px}
+    .pill{font-size:12px;color:#111;background:#7f8b99;padding:2px 7px;border-radius:8px;opacity:.35}
+    .growth{font-size:32px;color:#45e7b5;font-weight:600}
+    .price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;margin:8px 0 8px}
+    .price-main{font-size:42px;color:var(--green-strong);font-weight:800;line-height:1}
+    .price-sub{color:#4be1ba;font-size:23px;margin-top:6px}
+    .metrics{justify-self:end;text-align:right;color:var(--sub);line-height:1.5;font-size:22px}
+    .metrics b{color:#cfd9e4;font-weight:600;display:inline-block;min-width:125px}
+    .tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow:hidden}
+    .tab{color:#9098a1;padding:7px 10px;border-radius:999px;font-size:16px}
+    .tab.active{background:#5f7b52;color:#c9f78a;font-weight:700}
+    .chart{margin-top:12px;height:390px;border-top:1px dashed #6d7580;border-bottom:1px dashed #6d7580;position:relative;overflow:hidden}
+    .line{position:absolute;left:0;right:0;border-top:1px dashed #6b7480;opacity:.5}
+    .line:nth-child(1){top:17%}.line:nth-child(2){top:50%}.line:nth-child(3){top:82%}
+    .candles{position:absolute;left:20px;top:35px;display:flex;gap:3px;align-items:flex-end;height:300px}
+    .c{width:13px;background:#2ed6a6;position:relative}.c.red{background:#ff4e61}.c::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:-18px;height:18px;border-left:2px solid currentColor}.c::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-12px;height:12px;border-left:2px solid currentColor}.c.green{color:#2ed6a6}.c.red{color:#ff4e61}
+    .marker{position:absolute;right:8px;background:#7d8ea2;color:#ecf3ff;padding:4px 8px;border-radius:3px;font-size:14px;top:28%}
+    .marker.current{background:#63e1b4;color:#133f2f;top:74%}
+    .fund{display:flex;justify-content:space-between;margin:12px 2px;font-size:24px;color:#8d95a1}
+    .fund b{color:white;font-weight:700}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    button{height:56px;border:0;border-radius:8px;color:white;font-size:27px;cursor:pointer}
+    .buy{background:#66d8b1}.sell{background:#ef4f52}
+    .bottom{position:absolute;left:8px;right:8px;bottom:8px;background:#4a4d51aa;backdrop-filter:blur(4px);border-radius:28px;padding:10px 12px;display:flex;justify-content:space-around;color:#aaa;}
+    .bottom .active{color:#9ff550;font-weight:700}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="title">Delivery contract</div>
+    <div class="pair">
+      <div class="left"><span style="opacity:.7">☰</span><strong>BTC/USDT</strong></div>
+      <div class="growth">↑ + 2.43%</div>
+    </div>
+
+    <section class="price-grid">
+      <div>
+        <div class="price-main">76746</div>
+        <div class="price-sub">↑ + 2.43%</div>
+      </div>
+      <div></div>
+      <div class="metrics">
+        High <b>77396.03</b><br />
+        Low <b>74888.5</b><br />
+        24H quantity <b>41363.6106</b>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <span class="tab active">1M</span><span class="tab">5M</span><span class="tab">15M</span><span class="tab">30M</span><span class="tab">1H</span><span class="tab">1D</span><span class="tab">1WEEK</span><span class="tab">1MON</span>
+    </div>
+
+    <section class="chart">
+      <div class="line"></div><div class="line"></div><div class="line"></div>
+      <div class="candles">
+        <div class="c green" style="height:40px"></div><div class="c green" style="height:44px"></div><div class="c green" style="height:42px"></div><div class="c red" style="height:90px"></div><div class="c red" style="height:62px"></div><div class="c red" style="height:55px"></div><div class="c red" style="height:44px"></div><div class="c green" style="height:30px"></div><div class="c green" style="height:35px"></div>
+      </div>
+      <div class="marker">76,973.777893</div>
+      <div class="marker current">76,746.000000</div>
+    </section>
+
+    <div class="fund"><span>Micro account funds</span><b>268864.58900000USDT</b></div>
+    <div class="actions"><button class="buy">Buy up</button><button class="sell">Buy down</button></div>
+
+    <nav class="bottom"><span>Home</span><span>Coins</span><span class="active">Contract</span><span>Finance</span><span>Mine</span></nav>
+  </main>
+</body>
+</html>
